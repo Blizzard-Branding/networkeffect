@@ -3,471 +3,408 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Network Effect | Connect. Contribute. Grow.</title>
+<title>The Network Effect | Connect ~ Contribute ~ Grow</title>
 <meta name="description" content="An invite-only business networking group in Sacramento. A trusted circle of independent professionals who refer each other with confidence. Wednesdays, 11:45am–1:30pm." />
 
 <!-- Open Graph / social -->
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Network Effect | Connect. Contribute. Grow." />
+<meta property="og:title" content="The Network Effect | Connect ~ Contribute ~ Grow" />
 <meta property="og:description" content="An invite-only circle of independent professionals in Sacramento who refer each other with confidence. We meet Wednesdays, 11:45am–1:30pm." />
-<meta property="og:site_name" content="Network Effect" />
+<meta property="og:site_name" content="The Network Effect" />
 <meta property="og:url" content="https://networkeffectsac.com/" />
 <meta property="og:locale" content="en_US" />
-<!-- TODO: no share image while the logo is undecided. Add a 1200x630 image
-     plus og:image:width / og:image:height, and switch twitter:card to
-     summary_large_image, once there is artwork to use. -->
+<!-- TODO: a purpose-made 1200x630 share image. The square mark stands in, so
+     previews crop or letterbox it; swap it and switch twitter:card back to
+     summary_large_image. -->
+<meta property="og:image" content="https://networkeffectsac.com/assets/icon-512.png" />
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="512" />
+<meta property="og:image:alt" content="The Network Effect mark" />
 <meta name="twitter:card" content="summary" />
+<meta name="theme-color" content="#3118bf" />
 
 <link rel="canonical" href="https://networkeffectsac.com/" />
 
-<!-- Neutral placeholder mark, not a logo. Replace once one is chosen. -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1324'/%3E%3Cg stroke='%23DD6A13' stroke-width='1.6'%3E%3Cpath d='M9 10 L23 13 M9 10 L14 23 M23 13 L14 23 M23 13 L24 23 M14 23 L24 23'/%3E%3C/g%3E%3Cg fill='%23EFBE62'%3E%3Ccircle cx='9' cy='10' r='2.6'/%3E%3Ccircle cx='23' cy='13' r='2.6'/%3E%3Ccircle cx='14' cy='23' r='2.6'/%3E%3Ccircle cx='24' cy='23' r='2.2'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="icon" href="assets/icon-180.png" />
+<link rel="apple-touch-icon" href="assets/icon-180.png" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 <style>
 /* ============================================================
-   Network Effect brand tokens
-   Palette read from the Blizzard Branding "Primary Colors" board.
+   The Network Effect
+   Tokens, type and components come from the design system:
+   https://claude.ai/artifact/GXQaVNqhNHC1GZGwDkRri6
+   Token names match tokens.json. The .ne-* component rules are
+   bundle.css, inlined so the page stays a single file.
    ============================================================ */
+
+@font-face{
+  font-family:"DK Kaikoura";
+  src:url("assets/fonts/DK_Kaikoura.otf") format("opentype");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+
 :root{
-  --navy-900:#0E1324;
-  --navy-800:#151C31;
-  --navy-700:#1B2338;
-  --navy-500:#3B4759;
+  /* brand */
+  --connect-blue:#317fff;
+  --contribute-violet:#8c45ff;
+  --grow-pink:#ff5abf;
+  --overlap-electric:#3145ff;
+  --overlap-slate:#315abf;
+  --overlap-plum:#8c18bf;
+  --network-indigo:#3118bf;
 
-  --orange-300:#EFBE62;
-  --orange-600:#DD6A13;
+  /* interface, light */
+  --surface-100:#ffffff;
+  --surface-200:#f5f3fb;
+  --surface-300:#ece8f7;
+  --hairline:#dcd7ec;
+  --ink:#1a1433;
+  --ink-muted:#5e5a78;
+  --link:#3118bf;
+  --accent-text:#8c45ff;
+  --action:#3118bf;
+  --action-hover:#8c18bf;
+  --on-action:#ffffff;
+  --focus-ring:#8c45ff;
+  --display-ink:#3118bf;
+  /* accent-text is 4.76:1 on surface-100 but 4.33:1 on surface-200, under AA.
+     Tinted sections use this instead: 9.48:1 light, 4.58:1 dark. */
+  --accent-on-tint:#3118bf;
+  --offset-shadow:#1a1433;
+  --shadow-offset:4px 4px 0 var(--offset-shadow);
+  --shadow-offset-sm:2px 2px 0 var(--offset-shadow);
 
-  --teal-500:#178C8C;
-  --teal-600:#11787A;  /* readable stop for the white-on-teal card */
-  --teal-900:#0A3A54;
+  /* the deep "all three blobs" panel. network-indigo disappears on the dark
+     ground, so the dark theme swaps in overlap-electric. */
+  --panel-deep:var(--network-indigo);
 
-  --tan-300:#C09C64;
-  --tan-600:#6B5828;   /* readable stop for text-bearing tan panels */
-  --tan-800:#4C3F1C;
+  /* spacing */
+  --space-1:4px;  --space-2:8px;  --space-3:12px; --space-4:16px;
+  --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px;
 
-  --peri-200:#BFCDE1;
-  --peri-500:#9AA2C4;  /* readable stop for text-bearing periwinkle panels */
-  --peri-600:#6B709C;
+  /* radius */
+  --radius-sm:6px; --radius-md:12px; --radius-lg:24px; --radius-pill:999px;
 
-  --cream-200:#EFE8DC;
-  --peach-400:#E9AF87;
-
-  --green-400:#9BE617;
-  --green-700:#17980E;
-
-  --white-50:#FCFCF9;
-  --white-200:#EDEBDE;
-
-  /* semantic */
-  --bg:var(--navy-900);
-  --surface:var(--navy-800);
-  --ink:var(--white-50);
-  --ink-muted:#A9B3C4;
-  --ink-dark:#11162A;
-  --ink-dark-muted:#3F4756;
-  --rule:rgba(191,205,225,.14);
-
-  --radius-lg:28px;
-  --radius-md:18px;
-  --radius-sm:12px;
+  /* type */
+  --font-display:"DK Kaikoura","Josefin Sans","Futura",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 
   --gutter:clamp(16px,5vw,40px);
   --maxw:1140px;
+}
 
-  --font-display:"Jost","Futura","Century Gothic",system-ui,sans-serif;
-  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-
-  --shadow-card:0 24px 60px -24px rgba(5,9,20,.75);
+@media (prefers-color-scheme:dark){
+  :root{
+    --surface-100:#120e26;
+    --surface-200:#1c1736;
+    --surface-300:#2a2450;
+    --hairline:#342d5c;
+    --ink:#f5f3fb;
+    --ink-muted:#a9a5c2;
+    --link:#8fb5ff;
+    --accent-text:#317fff;
+    --action:#8c45ff;
+    --action-hover:#3145ff;
+    --focus-ring:#ff5abf;
+    --display-ink:#f5f3fb;
+    --accent-on-tint:#317fff;
+    --offset-shadow:#000000;
+    --panel-deep:var(--overlap-electric);
+  }
 }
 
 *,*::before,*::after{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 body{
   margin:0;
-  background:var(--bg);
+  background:var(--surface-100);
   color:var(--ink);
-  font-family:var(--font-body);
-  font-size:17px;
-  line-height:1.65;
+  font:400 16px/24px var(--font-body);
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-
-img,svg,canvas{display:block;max-width:100%}
-a{color:inherit}
-
-h1,h2,h3,.display{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;line-height:1.08;margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--link)}
 
 .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
-.section{padding-block:clamp(64px,10vw,120px)}
+.section{padding-block:clamp(var(--space-12),9vw,var(--space-16))}
+.section--tint{background:var(--surface-200)}
 
-.eyebrow{
-  font-family:var(--font-display);
-  font-size:.75rem;font-weight:500;
-  letter-spacing:.22em;text-transform:uppercase;
-  color:var(--orange-300);
-  margin:0 0 clamp(24px,3vw,34px);
+:where(a,button,summary,input):focus-visible{
+  outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:var(--radius-sm);
 }
-.eyebrow.on-light{color:var(--orange-600)}
 
-.lede{font-size:clamp(1.05rem,2.2vw,1.2rem);color:var(--ink-muted);max-width:62ch}
-
-/* ---------- skip link ---------- */
 .skip{
   position:absolute;left:-9999px;top:0;z-index:100;
-  background:var(--orange-600);color:#fff;padding:12px 18px;border-radius:0 0 var(--radius-sm) 0;
-  font-weight:600;
+  background:var(--action);color:var(--on-action);
+  padding:var(--space-3) var(--space-4);font-weight:600;
 }
 .skip:focus{left:0}
 
-/* ---------- buttons ---------- */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:.6em;
-  font-family:var(--font-body);font-size:.97rem;font-weight:600;
-  padding:14px 26px;border-radius:999px;border:1px solid transparent;
-  text-decoration:none;cursor:pointer;
-  transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease;
-  white-space:nowrap;
+/* ---------- components (bundle.css) ---------- */
+.ne-button{
+  display:inline-flex;align-items:center;gap:var(--space-2);
+  padding:var(--space-3) var(--space-4);
+  border:2px solid var(--action);border-radius:var(--radius-md);
+  background:var(--action);color:var(--on-action);
+  font:600 15px/20px var(--font-body);letter-spacing:.01em;
+  cursor:pointer;text-decoration:none;
+  transition:background-color .15s,border-color .15s,transform .1s,box-shadow .1s;
 }
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:linear-gradient(180deg,var(--orange-300),var(--orange-600));color:#2A1603}
-.btn-primary:hover{background:linear-gradient(180deg,#F4C877,#E8761B)}
-.btn-ghost{border-color:rgba(191,205,225,.32);color:var(--ink);background:transparent}
-.btn-ghost:hover{border-color:var(--peri-200);background:rgba(191,205,225,.09)}
-.btn-dark{background:var(--navy-900);color:var(--white-50)}
-.btn-dark:hover{background:var(--navy-700)}
-.btn-lg{padding:17px 34px;font-size:1.02rem}
+.ne-button:hover{background:var(--action-hover);border-color:var(--action-hover)}
+.ne-button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.ne-button--secondary{background:transparent;color:var(--ink);border-color:var(--ink)}
+.ne-button--secondary:hover{background:var(--surface-300);border-color:var(--ink)}
+.ne-button--offset{box-shadow:var(--shadow-offset)}
+.ne-button--offset:active{transform:translate(2px,2px);box-shadow:var(--shadow-offset-sm)}
+/* on a brand-filled panel the indigo fill vanishes, so invert */
+.ne-button--on-brand{background:#fff;color:var(--network-indigo);border-color:#fff}
+.ne-button--on-brand:hover{background:var(--surface-200);border-color:var(--surface-200);color:var(--network-indigo)}
 
-:where(a,button,input,select,textarea,summary):focus-visible{
-  outline:3px solid var(--orange-300);outline-offset:3px;border-radius:6px;
+.ne-card{
+  background:var(--surface-200);color:var(--ink);
+  border:1px solid var(--hairline);border-radius:var(--radius-lg);
+  padding:var(--space-6);
+  font:400 16px/24px var(--font-body);
 }
-@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
-@media (max-width:400px){
-  .btn{white-space:normal;text-align:center}
-  .btn-lg{padding-inline:22px}
-}
+.ne-card--offset{border:2px solid var(--offset-shadow);box-shadow:var(--shadow-offset);background:var(--surface-100)}
+.ne-card__eyebrow{font-family:var(--font-display);font-size:16px;letter-spacing:.06em;color:var(--accent-text);margin:0 0 var(--space-2)}
+.ne-card__title{font:600 22px/30px var(--font-body);margin:0 0 var(--space-2)}
+.ne-card__body{color:var(--ink-muted);margin:0}
 
-/* ---------- nav ---------- */
-.nav{
-  position:sticky;top:0;z-index:50;
-  background:rgba(14,19,36,.78);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid transparent;
-  transition:border-color .2s ease,background-color .2s ease;
+.ne-display{
+  font-family:var(--font-display);font-weight:400;
+  line-height:1;letter-spacing:.01em;color:var(--display-ink);
+  text-shadow:2px 2px 0 var(--offset-shadow);
+  margin:0;
 }
-.nav[data-stuck="true"]{border-bottom-color:var(--rule)}
-.nav-inner{display:flex;align-items:center;gap:20px;height:72px}
-.brand{
-  font-family:var(--font-display);font-weight:400;font-size:1.02rem;
-  letter-spacing:.16em;text-transform:uppercase;text-decoration:none;
-  display:flex;align-items:center;gap:10px;margin-right:auto;
+.ne-display--on-brand{color:#fff;text-shadow:2px 2px 0 #000}
+
+.ne-tagline{font-family:var(--font-display);font-size:22px;letter-spacing:.06em;line-height:1.2;margin:0}
+.ne-tagline__connect{color:var(--connect-blue)}
+.ne-tagline__contribute{color:var(--contribute-violet)}
+.ne-tagline__grow{color:var(--grow-pink)}
+
+/* ---------- display + heading scale ---------- */
+.d-xl{font-size:clamp(44px,8vw,96px)}
+.d-l{font-size:clamp(34px,5.5vw,64px)}
+.d-m{font-size:clamp(28px,4vw,40px)}
+/* long headings stay in Inter: DK Kaikoura is caps-only and meant for one
+   short line at a time. */
+.h-long{
+  font:600 clamp(26px,3.6vw,40px)/1.15 var(--font-body);
+  letter-spacing:-.01em;margin:0;color:var(--ink);
 }
-.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--orange-600);flex:none}
-.nav-links{display:flex;gap:30px;align-items:center}
-.nav-links a{
-  text-decoration:none;font-size:.92rem;color:var(--ink-muted);font-weight:500;
-  transition:color .18s ease;
+.h-long--on-brand{color:#fff}
+
+.eyebrow{
+  font-family:var(--font-display);font-size:20px;letter-spacing:.06em;
+  color:var(--accent-text);margin:0 0 var(--space-6);
 }
-.nav-links a:hover{color:var(--ink)}
-.cta-short{display:none}
-@media (max-width:860px){.nav-links{display:none}}
-@media (max-width:420px){
-  .nav-inner{gap:12px;height:64px}
-  .brand{font-size:.8rem;letter-spacing:.12em;white-space:nowrap}
-  .nav-inner .btn{padding:11px 18px;font-size:.88rem}
-  .cta-long{display:none}
-  .cta-short{display:inline}
+.eyebrow--on-brand{color:#fff;opacity:.9}
+.section--tint .eyebrow,
+.section--tint .step::before{color:var(--accent-on-tint)}
+
+.lede{font:400 18px/28px var(--font-body);color:var(--ink-muted);max-width:60ch;margin:var(--space-4) 0 0}
+.lede--on-brand{color:#fff;opacity:.92}
+
+.sec-head{max-width:64ch;margin-bottom:var(--space-12)}
+
+/* ---------- header ---------- */
+/* Not sticky: the Offset lockup has a 240px minimum width, which makes a
+   pinned bar too tall to be worth the viewport it costs. */
+.site-head{border-bottom:1px solid var(--hairline);background:var(--surface-100)}
+.head-inner{display:flex;align-items:center;gap:var(--space-6);padding-block:var(--space-6);flex-wrap:wrap}
+.head-logo{margin-right:auto;display:inline-flex}
+.head-logo img{width:240px}
+.head-links{display:flex;gap:var(--space-6);align-items:center}
+.head-links a{color:var(--ink-muted);text-decoration:none;font-size:15px;font-weight:500}
+.head-links a:hover{color:var(--ink)}
+@media (max-width:940px){.head-links{display:none}}
+@media (max-width:560px){
+  .head-inner{justify-content:center;gap:var(--space-4)}
+  .head-logo{margin-right:0}
+  .site-head .ne-button{display:none}
 }
 
 /* ---------- hero ---------- */
-.hero{position:relative;padding-block:clamp(56px,9vw,96px) clamp(48px,7vw,80px)}
-.hero-card{
-  position:relative;overflow:hidden;
-  border-radius:var(--radius-lg);
-  background:linear-gradient(170deg,var(--navy-500) 0%,var(--navy-700) 46%,var(--navy-900) 100%);
-  box-shadow:var(--shadow-card);
-  padding:clamp(40px,7vw,86px) clamp(26px,5vw,72px);
-  isolation:isolate;
+.hero{padding-block:clamp(var(--space-12),8vw,var(--space-16)) clamp(var(--space-12),7vw,var(--space-16))}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:clamp(var(--space-8),6vw,var(--space-16));align-items:center}
+@media (max-width:900px){.hero-inner{grid-template-columns:1fr;gap:var(--space-8)}}
+.hero-logo img{width:min(100%,420px)}
+@media (max-width:900px){.hero-logo img{width:min(100%,340px)}}
+.hero h1{margin:0}
+.hero-sub{font:400 18px/28px var(--font-body);color:var(--ink-muted);max-width:46ch;margin:0}
+.hero-badge{
+  display:inline-block;margin:0 0 var(--space-6);
+  padding:var(--space-2) var(--space-4);border-radius:var(--radius-pill);
+  background:var(--surface-200);border:1px solid var(--hairline);
+  font-family:var(--font-display);font-size:20px;letter-spacing:.06em;
+  color:var(--accent-text);
 }
-#net{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
-.hero-card > *{position:relative;z-index:1}
-
-.wordmark{
-  font-family:var(--font-display);font-weight:300;
-  font-size:clamp(2.5rem,9.2vw,6.1rem);
-  letter-spacing:-.005em;line-height:1;
-  margin:0;
-}
-.tagline{
-  font-family:var(--font-display);font-weight:400;
-  font-size:clamp(.72rem,2.3vw,1.02rem);
-  letter-spacing:.38em;text-transform:uppercase;
-  color:var(--peri-200);
-  margin:20px 0 0;
-}
-.hero-sub{
-  margin:30px 0 0;max-width:54ch;
-  font-size:clamp(1.02rem,2.1vw,1.19rem);color:#C7D0DE;
-}
-.hero-note{
-  margin:20px 0 0;display:inline-block;
-  padding:8px 16px;border-radius:999px;
-  background:rgba(239,190,98,.13);
-  border:1px solid rgba(239,190,98,.32);
-  color:var(--orange-300);
-  font-size:.92rem;font-weight:500;
-}
-.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
-
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-8)}
 .hero-meta{
-  display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:38px;
-  padding-top:26px;border-top:1px solid rgba(191,205,225,.16);
-  font-size:.92rem;color:var(--ink-muted);
+  display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);
+  margin:var(--space-8) 0 0;padding-top:var(--space-6);
+  border-top:1px solid var(--hairline);
+  font-size:14px;line-height:20px;color:var(--ink-muted);
 }
-.hero-meta strong{color:var(--white-50);font-weight:600}
+.hero-meta strong{color:var(--ink);font-weight:600}
 
-/* ---------- mission card (orange) ---------- */
-.mission{
-  border-radius:var(--radius-lg);
-  background:linear-gradient(175deg,var(--orange-300) 0%,var(--orange-600) 100%);
-  color:var(--ink-dark);
-  padding:clamp(34px,6vw,68px) clamp(26px,5vw,64px);
-  box-shadow:var(--shadow-card);
+/* ---------- brand-filled panels ---------- */
+.panel{
+  border-radius:var(--radius-lg);color:#fff;
+  padding:clamp(var(--space-8),5vw,var(--space-16)) clamp(var(--space-6),5vw,var(--space-12));
 }
-.mission h2{font-size:clamp(1.7rem,4.4vw,2.85rem);max-width:20ch;font-weight:500}
-.mission p{
-  margin:24px 0 0;max-width:60ch;
-  font-size:clamp(1.02rem,2.1vw,1.18rem);line-height:1.6;
-  color:#241203;
-}
-
-/* ---------- section headers ---------- */
-.sec-head{max-width:64ch;margin-bottom:clamp(32px,5vw,54px)}
-.sec-head h2{font-size:clamp(1.85rem,4.6vw,3rem)}
-.sec-head p:not(.eyebrow){margin:18px 0 0}
+.panel p{color:#fff}
+.panel--deep{background:var(--panel-deep)}
+.panel--slate{background:var(--overlap-slate)}
+.panel--plum{background:var(--overlap-plum)}
+.panel-body{font:400 18px/28px var(--font-body);max-width:62ch;margin:var(--space-6) 0 0}
 
 /* ---------- pillars ---------- */
-.grid{display:grid;gap:18px}
-.pillars{grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
-.pillar{
-  border-radius:var(--radius-md);
-  background:var(--surface);
-  border:1px solid var(--rule);
-  padding:30px 28px 32px;
-  display:flex;flex-direction:column;gap:12px;
-  transition:border-color .2s ease,transform .2s ease;
+.grid{display:grid;gap:var(--space-8)}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.pillar .chip{
+  width:44px;height:44px;border-radius:var(--radius-md);
+  display:block;margin-bottom:var(--space-4);
 }
-.pillar:hover{border-color:rgba(191,205,225,.3);transform:translateY(-3px)}
-@media (prefers-reduced-motion:reduce){.pillar:hover{transform:none}}
-.pillar .ico{
-  width:42px;height:42px;border-radius:12px;flex:none;
-  display:grid;place-items:center;margin-bottom:6px;
-}
-.pillar h3{font-size:1.24rem;font-weight:500}
-.pillar p{margin:0;color:var(--ink-muted);font-size:.97rem}
+.chip--connect{background:var(--connect-blue)}
+.chip--contribute{background:var(--contribute-violet)}
+.chip--grow{background:var(--grow-pink)}
+.chip--all{background:var(--network-indigo)}
+@media (prefers-color-scheme:dark){.chip--all{background:var(--overlap-electric)}}
 
 /* ---------- steps ---------- */
 .steps{counter-reset:step;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
-.step{padding-top:26px;border-top:2px solid var(--navy-500);position:relative}
+.step{padding-top:var(--space-6);border-top:2px solid var(--hairline)}
 .step::before{
   counter-increment:step;content:counter(step,decimal-leading-zero);
-  font-family:var(--font-display);font-size:.82rem;letter-spacing:.2em;
-  color:var(--orange-300);display:block;margin-bottom:14px;
+  font-family:var(--font-display);font-size:20px;letter-spacing:.06em;
+  color:var(--accent-text);display:block;margin-bottom:var(--space-3);
 }
-.step h3{font-size:1.14rem;font-weight:500;margin-bottom:8px}
-.step p{margin:0;color:var(--ink-muted);font-size:.95rem}
+.step h3{font:600 22px/30px var(--font-body);margin:0 0 var(--space-2)}
+.step p{margin:0;color:var(--ink-muted)}
 
-/* ---------- meeting card (teal) ---------- */
-.meet{
-  border-radius:var(--radius-lg);
-  background:linear-gradient(170deg,var(--teal-600) 0%,var(--teal-900) 100%);
-  padding:clamp(34px,6vw,64px) clamp(26px,5vw,60px);
-  box-shadow:var(--shadow-card);
-}
-.meet h2{font-size:clamp(1.7rem,4.2vw,2.6rem);margin-bottom:34px;font-weight:500}
-.meet-rows{display:grid;gap:22px;max-width:62ch}
-.meet-row{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:start}
-.meet-row dt{font-weight:700;font-size:1.02rem}
-.meet-row dd{margin:0;font-size:clamp(1.02rem,2.1vw,1.18rem);line-height:1.5}
-.meet-row dd small{display:block;font-size:.9rem;opacity:.82;margin-top:4px}
-.meet-row a{color:var(--white-50)}
-@media (max-width:560px){.meet-row{grid-template-columns:1fr;gap:4px}}
+/* ---------- definition rows ---------- */
+.rows{display:grid;gap:var(--space-6);margin:var(--space-8) 0 0;max-width:62ch}
+.row{display:grid;grid-template-columns:96px 1fr;gap:var(--space-4);align-items:start}
+.row dt{font-weight:700;font-size:14px;letter-spacing:.02em;padding-top:3px}
+.row dd{margin:0;font-size:18px;line-height:26px}
+.row dd small{display:block;font-size:14px;line-height:20px;opacity:.85;margin-top:var(--space-1)}
+@media (max-width:560px){.row{grid-template-columns:1fr;gap:var(--space-1)}}
 
-.meet-cta{
-  margin-top:36px;background:var(--white-200);color:var(--ink-dark);
-  border-radius:var(--radius-md);padding:24px 28px;
-  display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;
-  justify-content:space-between;
+/* This card is always white, on a brand-filled panel, so its text uses the
+   light-theme ink values directly. Theme tokens would invert in dark mode and
+   leave near-white text on a white card. */
+.panel-cta{
+  margin-top:var(--space-8);background:#fff;color:#1a1433;
+  border-radius:var(--radius-lg);padding:var(--space-6);
+  display:flex;flex-wrap:wrap;gap:var(--space-4) var(--space-6);
+  align-items:center;justify-content:space-between;
 }
-.meet-cta .label{
-  font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink-dark-muted);margin:0 0 4px;
-}
-.meet-cta .note{font-size:.97rem;margin:0}
-
-/* ---------- who ---------- */
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.tag{
-  border:1px solid var(--rule);border-radius:999px;
-  padding:9px 18px;font-size:.92rem;color:#C7D0DE;background:rgba(191,205,225,.05);
-}
+.panel-cta .label{font-family:var(--font-display);font-size:20px;letter-spacing:.06em;color:#3118bf;margin:0 0 var(--space-1)}
+.panel-cta .note{margin:0;color:#5e5a78;font-size:15px}
+.panel-cta .ne-button{background:#3118bf;border-color:#3118bf;color:#fff}
+.panel-cta .ne-button:hover{background:#8c18bf;border-color:#8c18bf}
 
 /* ---------- preparing ---------- */
-.prep-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:clamp(32px,6vw,72px);align-items:start}
-@media (max-width:900px){.prep-inner{grid-template-columns:1fr}}
-.prep-body{margin:22px 0 0;max-width:56ch;color:var(--ink-muted);font-size:clamp(1rem,2vw,1.08rem);line-height:1.66}
-
-.prep-card{
-  background:linear-gradient(165deg,var(--tan-600),var(--tan-800));
-  color:#F6F1E6;
-  border-radius:var(--radius-md);
-  padding:clamp(28px,4vw,40px);
-}
-.prep-kicker{
-  margin:0 0 22px;font-family:var(--font-display);
-  font-size:.74rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
-  opacity:.85;
-}
-.prep-list{counter-reset:prep;list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.prep-list li{
-  counter-increment:prep;position:relative;padding-left:40px;
-  font-size:clamp(1.02rem,2vw,1.12rem);line-height:1.4;
-}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:clamp(var(--space-8),6vw,var(--space-16));align-items:start}
+@media (max-width:900px){.two-col{grid-template-columns:1fr}}
+.prep-body{font:400 18px/28px var(--font-body);color:var(--ink-muted);max-width:56ch;margin:var(--space-6) 0 0}
+.prep-list{counter-reset:prep;list-style:none;margin:var(--space-6) 0 0;padding:0;display:grid;gap:var(--space-4)}
+.prep-list li{counter-increment:prep;position:relative;padding-left:var(--space-8);font-size:18px;line-height:26px}
 .prep-list li::before{
-  content:counter(prep);position:absolute;left:0;top:-1px;
-  width:26px;height:26px;border-radius:50%;
-  display:grid;place-items:center;
-  background:rgba(246,241,230,.16);
-  font-family:var(--font-display);font-size:.82rem;
+  content:counter(prep);position:absolute;left:0;top:0;
+  width:24px;height:24px;border-radius:var(--radius-pill);
+  display:grid;place-items:center;background:rgba(255,255,255,.22);
+  font-family:var(--font-display);font-size:14px;
 }
-.prep-foot{
-  margin:26px 0 0;padding-top:20px;
-  border-top:1px solid rgba(246,241,230,.28);
-  font-size:.95rem;opacity:.9;
-}
+.prep-foot{margin:var(--space-6) 0 0;padding-top:var(--space-4);border-top:1px solid rgba(255,255,255,.3);font-size:15px;opacity:.9}
 
 /* ---------- belonging ---------- */
-.belong{
-  border-radius:var(--radius-lg);
-  background:var(--surface);
-  border:1px solid var(--rule);
-  border-left:4px solid var(--teal-500);
-  padding:clamp(34px,6vw,64px) clamp(26px,5vw,60px);
-}
-.belong h2{font-size:clamp(1.7rem,4.2vw,2.7rem);margin-bottom:26px}
-.belong p:not(.eyebrow){margin:0 0 18px;max-width:70ch;color:#C7D0DE;font-size:clamp(1rem,2vw,1.08rem)}
-.belong p:last-child{margin-bottom:0}
-
-/* ---------- DEIB marks ---------- */
 .dei-marks{
-  display:flex;flex-wrap:wrap;align-items:center;gap:16px;
-  margin-top:clamp(28px,4vw,38px);
-  padding-top:clamp(22px,3vw,28px);
-  border-top:1px solid var(--rule);
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4);
+  margin-top:var(--space-8);padding-top:var(--space-6);
+  border-top:1px solid var(--hairline);
 }
-.dei-mark,.dei-blm{
-  display:inline-flex;flex:none;
-  border-radius:4px;overflow:hidden;
-  /* the flag and the BLM block both carry black; a hairline keeps their
-     edges off the dark page background */
-  box-shadow:0 0 0 1px rgba(246,241,230,.18);
-}
+.dei-mark,.dei-blm{display:inline-flex;flex:none;border-radius:var(--radius-sm);overflow:hidden;box-shadow:0 0 0 1px var(--hairline)}
 .dei-mark svg{display:block;height:40px;width:auto}
-
 .dei-blm{
-  flex-direction:column;justify-content:center;
-  background:#000;color:#fff;
-  padding:4px 8px;
-  font-family:var(--font-body);
-  font-size:10px;font-weight:800;line-height:1.18;
+  flex-direction:column;justify-content:center;background:#000;color:#fff;
+  padding:4px 8px;font:800 10px/1.18 var(--font-body);
   letter-spacing:.02em;text-transform:uppercase;
 }
 .dei-blm .inv{background:#fff;color:#000;padding:0 2px;margin:1px -2px}
-
 @media (max-width:420px){
-  .dei-marks{gap:12px}
+  .dei-marks{gap:var(--space-3)}
   .dei-mark svg{height:34px}
   .dei-blm{font-size:9px;padding:3px 7px}
 }
 
-/* ---------- invite ---------- */
-.invite{background:var(--white-200);color:var(--ink-dark)}
-.invite-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(32px,6vw,72px);align-items:start}
-@media (max-width:900px){.invite-inner{grid-template-columns:1fr}}
-.invite h2{font-size:clamp(1.85rem,4.6vw,3rem)}
-.invite-lede{margin-top:20px;max-width:48ch;color:var(--ink-dark-muted);font-size:1.03rem}
-.invite-note{
-  margin-top:26px;padding:20px 22px;border-radius:var(--radius-sm);
-  background:rgba(23,140,140,.1);border-left:3px solid var(--teal-500);
-  font-size:.95rem;color:#2B3440;
+/* ---------- tags ---------- */
+.tags{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.tag{
+  border:1px solid var(--hairline);border-radius:var(--radius-pill);
+  padding:var(--space-2) var(--space-4);font-size:15px;
+  color:var(--ink-muted);background:var(--surface-200);
 }
 
-.invite-card{
-  background:var(--white-50);
-  border:1px solid rgba(17,22,42,.1);
-  border-radius:var(--radius-md);
-  padding:clamp(26px,4vw,38px);
-  box-shadow:0 18px 44px -26px rgba(10,20,40,.35);
+/* ---------- invite ---------- */
+.invite-note{
+  margin-top:var(--space-6);padding:var(--space-4) var(--space-6);
+  border-radius:var(--radius-md);background:var(--surface-300);
+  font-size:15px;line-height:23px;color:var(--ink);
 }
-.invite-kicker{
-  margin:0 0 22px;font-family:var(--font-display);
-  font-size:.74rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--teal-900);
-}
-.invite-rows{display:grid;gap:18px;margin:0 0 30px}
-.invite-row{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:start}
-.invite-row dt{font-weight:700;font-size:.86rem;letter-spacing:.02em;color:var(--ink-dark-muted);padding-top:2px}
-.invite-row dd{margin:0;font-size:1.04rem;line-height:1.45}
-.invite-row dd small{display:block;font-size:.87rem;color:var(--ink-dark-muted);margin-top:4px}
-.invite-row a{color:var(--teal-900)}
+.invite-card .ne-card__eyebrow{font-size:20px}
+.invite-rows{display:grid;gap:var(--space-4);margin:var(--space-6) 0 var(--space-8)}
+.invite-row{display:grid;grid-template-columns:80px 1fr;gap:var(--space-4);align-items:start}
+.invite-row dt{font-weight:700;font-size:13px;letter-spacing:.04em;color:var(--ink-muted);padding-top:4px}
+.invite-row dd{margin:0;font-size:17px;line-height:25px}
+.invite-row dd small{display:block;font-size:14px;line-height:20px;color:var(--ink-muted);margin-top:var(--space-1)}
 @media (max-width:420px){.invite-row{grid-template-columns:1fr;gap:2px}}
-.invite-cta{width:100%;white-space:normal;text-align:center}
-.invite-foot{margin:14px 0 0;font-size:.84rem;color:var(--ink-dark-muted);text-align:center}
+.invite-cta{width:100%;justify-content:center;white-space:normal;text-align:center}
+.invite-foot{margin:var(--space-4) 0 0;font-size:14px;color:var(--ink-muted);text-align:center}
 
 /* ---------- faq ---------- */
-.faq-list{display:grid;gap:0;border-top:1px solid var(--rule)}
-details{border-bottom:1px solid var(--rule)}
+.faq-list{border-top:1px solid var(--hairline)}
+details{border-bottom:1px solid var(--hairline)}
 summary{
-  cursor:pointer;list-style:none;padding:22px 44px 22px 0;position:relative;
-  font-family:var(--font-display);font-size:clamp(1.04rem,2.4vw,1.24rem);font-weight:400;
+  cursor:pointer;list-style:none;position:relative;
+  padding:var(--space-6) var(--space-12) var(--space-6) 0;
+  font:600 19px/26px var(--font-body);
 }
 summary::-webkit-details-marker{display:none}
 summary::after{
-  content:"";position:absolute;right:8px;top:50%;width:11px;height:11px;
-  border-right:2px solid var(--orange-300);border-bottom:2px solid var(--orange-300);
+  content:"";position:absolute;right:var(--space-2);top:50%;
+  width:10px;height:10px;border-right:2px solid var(--accent-text);border-bottom:2px solid var(--accent-text);
   transform:translateY(-70%) rotate(45deg);transition:transform .2s ease;
 }
 details[open] summary::after{transform:translateY(-25%) rotate(-135deg)}
-details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem}
+details p{margin:0 0 var(--space-6);color:var(--ink-muted);max-width:68ch}
 
-/* ---------- final cta ---------- */
-.final{
-  border-radius:var(--radius-lg);
-  background:linear-gradient(170deg,var(--peri-200) 0%,var(--peri-500) 100%);
-  color:var(--ink-dark);
-  padding:clamp(40px,7vw,76px) clamp(26px,5vw,64px);
-  text-align:center;box-shadow:var(--shadow-card);
-}
-.final h2{font-size:clamp(1.9rem,5vw,3.1rem);margin-bottom:16px}
-.final p{margin:0 auto;max-width:48ch;color:#1E2435;font-size:1.05rem}
-.final .hero-actions{justify-content:center}
+/* ---------- closing ---------- */
+.closing{text-align:center}
+.closing .ne-tagline{font-size:clamp(26px,5vw,44px);margin-bottom:var(--space-6)}
+.closing p{color:var(--ink-muted);max-width:48ch;margin:0 auto var(--space-8);font-size:18px;line-height:28px}
 
 /* ---------- footer ---------- */
-.footer{border-top:1px solid var(--rule);padding-block:44px;color:var(--ink-muted);font-size:.9rem}
-.footer-inner{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
-.footer a{text-decoration:none;color:var(--ink-muted)}
-.footer a:hover{color:var(--ink)}
-.footer-links{display:flex;flex-wrap:wrap;gap:22px}
+.site-foot{border-top:1px solid var(--hairline);padding-block:var(--space-12);background:var(--surface-200)}
+.foot-inner{display:flex;flex-wrap:wrap;gap:var(--space-6) var(--space-8);align-items:center;justify-content:space-between}
+.foot-logo img{width:240px}
+.foot-links{display:flex;flex-wrap:wrap;gap:var(--space-6)}
+.foot-links a{color:var(--ink-muted);text-decoration:none;font-size:15px}
+.foot-links a:hover{color:var(--ink)}
+.foot-legal{margin:var(--space-6) 0 0;font-size:14px;color:var(--ink-muted);width:100%}
 
 /* ---------- reveal ---------- */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
 .reveal.is-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 </style>
@@ -476,17 +413,19 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
 <body>
 <a class="skip" href="#invite">Skip to the invite request</a>
 
-<header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Network Effect</a>
-    <nav class="nav-links" aria-label="Primary">
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="head-logo" href="#top" aria-label="The Network Effect, home">
+      <img src="assets/Offset-720.png" alt="" width="720" height="291" />
+    </a>
+    <nav class="head-links" aria-label="Primary">
       <a href="#about">About</a>
       <a href="#how">How it works</a>
       <a href="#prepare">First meeting</a>
       <a href="#meetings">Meetings</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-primary" href="#invite"><span class="cta-long">Get an invite</span><span class="cta-short">Invite</span></a>
+    <a class="ne-button" href="#invite">Get an invite</a>
   </div>
 </header>
 
@@ -494,18 +433,21 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
 
   <!-- ================= HERO ================= -->
   <section class="hero">
-    <div class="wrap">
-      <div class="hero-card">
-        <canvas id="net" aria-hidden="true"></canvas>
-        <h1 class="wordmark">Network Effect</h1>
-        <p class="tagline">Connect. Contribute. Grow.</p>
+    <div class="wrap hero-inner">
+      <div>
+        <h1 class="hero-logo">
+          <img src="assets/Overlaid-900.png" width="900" height="734"
+               alt="The Network Effect. Connect ~ Contribute ~ Grow." />
+        </h1>
+      </div>
+      <div>
+        <p class="hero-badge">Invite only</p>
         <p class="hero-sub">
           A trusted circle of independent professionals in Sacramento who refer
           each other with confidence, and who show up every week to earn it.
         </p>
-        <p class="hero-note">Right now this is an invite-only group.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="https://forms.gle/QoSZNTqASBy7hyh88" target="_blank" rel="noopener">Get an invite</a>
+          <a class="ne-button ne-button--offset" href="https://forms.gle/QoSZNTqASBy7hyh88" target="_blank" rel="noopener">Get an invite</a>
         </div>
         <p class="hero-meta">
           <span><strong>Wednesdays</strong> · 11:45am–1:30pm</span>
@@ -516,11 +458,11 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
   </section>
 
   <!-- ================= MISSION ================= -->
-  <section class="section" id="about" style="padding-top:clamp(8px,2vw,24px)">
+  <section class="section" id="about" style="padding-top:0">
     <div class="wrap">
-      <div class="mission reveal">
-        <h2>A business networking group done differently.</h2>
-        <p>
+      <div class="panel panel--deep reveal">
+        <h2 class="h-long h-long--on-brand">A business networking group done differently.</h2>
+        <p class="panel-body">
           We exist to build a trusted circle of independent professionals who
           refer each other with confidence, because we have taken the time to
           actually know each other's work, not just each other's business cards.
@@ -532,57 +474,49 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
   </section>
 
   <!-- ================= WHAT WE DO TOGETHER ================= -->
-  <section class="section" style="padding-top:clamp(16px,3vw,40px)">
+  <section class="section">
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow">What we'll do together</p>
-        <h2>Referrals are a by-product of trust, not a quota.</h2>
+        <h2 class="h-long">Referrals are a by-product of trust, not a quota.</h2>
         <p class="lede">
           Plenty of groups will hand you a lead sheet. We would rather you knew
           the person well enough to put your own name behind theirs.
         </p>
       </div>
 
-      <div class="grid pillars">
-        <article class="pillar reveal">
-          <span class="ico" style="background:rgba(221,106,19,.16)" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EFBE62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-          </span>
-          <h3>Getting to know each other's work</h3>
-          <p>
+      <div class="grid cols-4">
+        <article class="ne-card pillar reveal">
+          <span class="chip chip--connect" aria-hidden="true"></span>
+          <h3 class="ne-card__title">Getting to know each other's work</h3>
+          <p class="ne-card__body">
             Not just each other's business cards. Knowing how someone actually
             works is what makes a referral worth making.
           </p>
         </article>
 
-        <article class="pillar reveal">
-          <span class="ico" style="background:rgba(23,140,140,.18)" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#178C8C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
-          </span>
-          <h3>Learning and growing together</h3>
-          <p>
+        <article class="ne-card pillar reveal">
+          <span class="chip chip--contribute" aria-hidden="true"></span>
+          <h3 class="ne-card__title">Learning and growing together</h3>
+          <p class="ne-card__body">
             Everyone in the room is running something. There is a lot to be
             picked up from people solving the same problems you are.
           </p>
         </article>
 
-        <article class="pillar reveal">
-          <span class="ico" style="background:rgba(192,156,100,.2)" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C09C64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </span>
-          <h3>Supporting each other</h3>
-          <p>
+        <article class="ne-card pillar reveal">
+          <span class="chip chip--grow" aria-hidden="true"></span>
+          <h3 class="ne-card__title">Supporting each other</h3>
+          <p class="ne-card__body">
             Working for yourself is hard. This is a room where you can say so and
             get honest support rather than a pitch.
           </p>
         </article>
 
-        <article class="pillar reveal">
-          <span class="ico" style="background:rgba(155,230,23,.16)" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9BE617" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.2 1.5 3.5 1.5 3.5-1.5 3.5-1.5"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
-          </span>
-          <h3>Creating positivity through community</h3>
-          <p>
+        <article class="ne-card pillar reveal">
+          <span class="chip chip--all" aria-hidden="true"></span>
+          <h3 class="ne-card__title">Creating positivity through community</h3>
+          <p class="ne-card__body">
             Every member who gets stronger makes the circle worth more to
             everyone else in it. That is the network effect, literally.
           </p>
@@ -592,11 +526,11 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
   </section>
 
   <!-- ================= HOW ================= -->
-  <section class="section" id="how">
+  <section class="section section--tint" id="how">
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow">How it works</p>
-        <h2>Four steps, no mystery.</h2>
+        <h2 class="ne-display d-m">Four steps, no mystery.</h2>
       </div>
 
       <div class="grid steps">
@@ -621,19 +555,19 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
   </section>
 
   <!-- ================= MEETINGS ================= -->
-  <section class="section" id="meetings" style="padding-top:clamp(16px,3vw,40px)">
+  <section class="section" id="meetings">
     <div class="wrap">
-      <div class="meet reveal">
-        <h2>Where to find us</h2>
-        <dl class="meet-rows">
-          <div class="meet-row">
+      <div class="panel panel--slate reveal">
+        <h2 class="ne-display ne-display--on-brand d-m">Where to find us</h2>
+        <dl class="rows">
+          <div class="row">
             <dt>When</dt>
             <dd>
               Wednesdays, 11:45am – 1:30pm
               <small>Every week, all year.</small>
             </dd>
           </div>
-          <div class="meet-row">
+          <div class="row">
             <dt>Where</dt>
             <dd>
               Sacramento, CA
@@ -642,23 +576,23 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
           </div>
         </dl>
 
-        <div class="meet-cta">
+        <div class="panel-cta">
           <div>
             <p class="label">Invite only</p>
             <p class="note">Request an invite and we will be in touch.</p>
           </div>
-          <a class="btn btn-dark" href="https://forms.gle/QoSZNTqASBy7hyh88" target="_blank" rel="noopener">Get an invite</a>
+          <a class="ne-button" href="https://forms.gle/QoSZNTqASBy7hyh88" target="_blank" rel="noopener">Get an invite</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ================= PREPARING ================= -->
-  <section class="section" id="prepare">
-    <div class="wrap prep-inner">
+  <section class="section" id="prepare" style="padding-top:0">
+    <div class="wrap two-col">
       <div class="reveal">
         <p class="eyebrow">Before you come</p>
-        <h2>Preparing for your first meeting.</h2>
+        <h2 class="h-long">Preparing for your first meeting.</h2>
         <p class="prep-body">
           Come ready to introduce yourself and your business. Bring business
           cards to hand out, and prepare a short pitch, about 30 seconds, that
@@ -672,8 +606,8 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
         </p>
       </div>
 
-      <aside class="prep-card reveal">
-        <p class="prep-kicker">Your 30 seconds</p>
+      <aside class="panel panel--plum reveal">
+        <p class="eyebrow eyebrow--on-brand" style="margin-bottom:0">Your 30 seconds</p>
         <ol class="prep-list">
           <li>Who you are</li>
           <li>What you do</li>
@@ -685,23 +619,23 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
   </section>
 
   <!-- ================= BELONGING ================= -->
-  <section class="section" id="belonging" style="padding-top:clamp(8px,2vw,24px)">
+  <section class="section section--tint" id="belonging">
     <div class="wrap">
-      <div class="belong reveal">
+      <div class="reveal">
         <p class="eyebrow">DEIB+ · On belonging</p>
-        <h2>A bridge, not a mirror.</h2>
-        <p>
+        <h2 class="ne-display d-m">A bridge, not a mirror.</h2>
+        <p class="lede" style="max-width:70ch">
           We want this to be a room where people show up as themselves,
           regardless of race, ethnicity, gender, sexual orientation, religion,
           age, ability, or background, and are judged on the quality of their
           work and character, nothing else.
         </p>
-        <p>
+        <p class="lede" style="max-width:70ch">
           This group is meant to be a bridge, not a mirror: a place that connects
           people across difference, rather than one that just reflects who is
           already in the room.
         </p>
-        <p>
+        <p class="lede" style="max-width:70ch">
           Trust and referrals are easiest to extend to people who already look
           and sound like us. So as we grow, we will stay intentional about who is
           in the room, who is doing the inviting, and whether our own habits are
@@ -748,7 +682,7 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow">Who it's for</p>
-        <h2>Independent professionals who trade on their reputation.</h2>
+        <h2 class="h-long">Independent professionals who trade on their reputation.</h2>
         <p class="lede">
           If your next job tends to come from someone who knows your work, you
           are the kind of person this group is built around.
@@ -756,16 +690,16 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
       </div>
       <!-- TODO: swap these for the trades and professions actually represented in the room. -->
       <div class="tags reveal">
-        <span class="tag">Trades &amp; home services</span>
+        <span class="tag">Trades and home services</span>
         <span class="tag">Real estate</span>
         <span class="tag">Insurance</span>
-        <span class="tag">Accounting &amp; bookkeeping</span>
+        <span class="tag">Accounting and bookkeeping</span>
         <span class="tag">Legal</span>
-        <span class="tag">Marketing &amp; design</span>
+        <span class="tag">Marketing and design</span>
         <span class="tag">Financial services</span>
-        <span class="tag">Health &amp; wellness</span>
+        <span class="tag">Health and wellness</span>
         <span class="tag">Consulting</span>
-        <span class="tag">Photography &amp; video</span>
+        <span class="tag">Photography and video</span>
       </div>
     </div>
   </section>
@@ -773,12 +707,12 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
   <!-- ================= INVITE ================= -->
   <!-- Invite requests go to a Google Form. There is no form on this site, so
        there is no endpoint to configure and no applicant data held here. -->
-  <section class="section invite" id="invite">
-    <div class="wrap invite-inner">
+  <section class="section section--tint" id="invite">
+    <div class="wrap two-col">
       <div class="reveal">
-        <p class="eyebrow on-light">Invite only</p>
-        <h2>Right now this is an invite-only group.</h2>
-        <p class="invite-lede">
+        <p class="eyebrow">Invite only</p>
+        <h2 class="h-long">Right now this is an invite-only group.</h2>
+        <p class="prep-body">
           We keep the room small on purpose, so new members come in through a
           short request rather than an open sign-up. Tell us who you are and
           what you do, and we will take it from there.
@@ -790,8 +724,8 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
         </div>
       </div>
 
-      <aside class="invite-card reveal">
-        <p class="invite-kicker">Network Effect · weekly meeting</p>
+      <aside class="ne-card ne-card--offset invite-card reveal">
+        <p class="ne-card__eyebrow">Weekly meeting</p>
         <dl class="invite-rows">
           <div class="invite-row">
             <dt>When</dt>
@@ -809,7 +743,7 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
             <dd>Members and invited guests</dd>
           </div>
         </dl>
-        <a class="btn btn-primary btn-lg invite-cta" href="https://forms.gle/QoSZNTqASBy7hyh88" target="_blank" rel="noopener">
+        <a class="ne-button invite-cta" href="https://forms.gle/QoSZNTqASBy7hyh88" target="_blank" rel="noopener">
           Get an invite
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
@@ -823,7 +757,7 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow">Questions</p>
-        <h2>Before you come along.</h2>
+        <h2 class="ne-display d-m">Before you come along.</h2>
       </div>
 
       <div class="faq-list reveal">
@@ -893,139 +827,53 @@ details p{margin:0 0 24px;color:var(--ink-muted);max-width:68ch;font-size:.99rem
     </div>
   </section>
 
-  <!-- ================= FINAL CTA ================= -->
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="final reveal">
-        <h2>Connect. Contribute. Grow.</h2>
-        <p>
-          The circle is only as good as the people in it. If that sounds like the
-          room you have been looking for, ask us for an invite.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-dark btn-lg" href="https://forms.gle/QoSZNTqASBy7hyh88" target="_blank" rel="noopener">Get an invite</a>
-        </div>
-      </div>
+  <!-- ================= CLOSING ================= -->
+  <section class="section closing">
+    <div class="wrap reveal">
+      <p class="ne-tagline">
+        <span class="ne-tagline__connect">Connect ~</span>
+        <span class="ne-tagline__contribute">Contribute ~</span>
+        <span class="ne-tagline__grow">Grow</span>
+      </p>
+      <p>
+        The circle is only as good as the people in it. If that sounds like the
+        room you have been looking for, ask us for an invite.
+      </p>
+      <a class="ne-button ne-button--offset" href="https://forms.gle/QoSZNTqASBy7hyh88" target="_blank" rel="noopener">Get an invite</a>
     </div>
   </section>
 
 </main>
 
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <p style="margin:0">© <span id="year">2026</span> Network Effect · Sacramento, CA</p>
-    <nav class="footer-links" aria-label="Footer">
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <a class="foot-logo" href="#top" aria-label="The Network Effect, home">
+      <img src="assets/Offset-720.png" alt="" width="720" height="291" />
+    </a>
+    <nav class="foot-links" aria-label="Footer">
       <a href="#about">About</a>
       <a href="#prepare">First meeting</a>
       <a href="#meetings">Meetings</a>
       <a href="https://forms.gle/QoSZNTqASBy7hyh88" target="_blank" rel="noopener">Get an invite</a>
     </nav>
+    <p class="foot-legal">© <span id="year">2026</span> The Network Effect · Sacramento, CA</p>
   </div>
 </footer>
 
 <script>
-/* ---------- footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* ---------- sticky nav border ---------- */
-const nav = document.getElementById("nav");
-const onScroll = () => nav.setAttribute("data-stuck", String(window.scrollY > 8));
-onScroll();
-addEventListener("scroll", onScroll, { passive: true });
-
-/* ---------- reveal on scroll ---------- */
 const reveals = document.querySelectorAll(".reveal");
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
     });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-  reveals.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+  reveals.forEach((el) => io.observe(el));
 } else {
   reveals.forEach((el) => el.classList.add("is-in"));
 }
-
-/* ---------- hero network animation ---------- */
-(function network() {
-  const canvas = document.getElementById("net");
-  if (!canvas || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  let w = 0, h = 0, dpr = 1, nodes = [], raf = 0;
-  const LINK = 168;
-
-  function seed() {
-    const count = Math.round(Math.min(64, Math.max(20, (w * h) / 22000)));
-    nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.22,
-      vy: (Math.random() - 0.5) * 0.22,
-      r: Math.random() * 1.6 + 1.1
-    }));
-  }
-
-  function resize() {
-    const rect = canvas.getBoundingClientRect();
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    w = rect.width; h = rect.height;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    seed();
-  }
-
-  function frame() {
-    ctx.clearRect(0, 0, w, h);
-
-    for (let i = 0; i < nodes.length; i++) {
-      const a = nodes[i];
-      a.x += a.vx; a.y += a.vy;
-      if (a.x < 0 || a.x > w) a.vx *= -1;
-      if (a.y < 0 || a.y > h) a.vy *= -1;
-
-      for (let j = i + 1; j < nodes.length; j++) {
-        const b = nodes[j];
-        const dx = a.x - b.x, dy = a.y - b.y;
-        const d = Math.hypot(dx, dy);
-        if (d < LINK) {
-          ctx.strokeStyle = "rgba(191,205,225," + (0.3 * (1 - d / LINK)).toFixed(3) + ")";
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    for (const n of nodes) {
-      ctx.fillStyle = "rgba(239,190,98,.55)";
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    raf = requestAnimationFrame(frame);
-  }
-
-  resize();
-  frame();
-
-  addEventListener("resize", () => {
-    cancelAnimationFrame(raf);
-    resize();
-    frame();
-  });
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { cancelAnimationFrame(raf); }
-    else { cancelAnimationFrame(raf); frame(); }
-  });
-})();
-
 </script>
 </body>
 </html>
