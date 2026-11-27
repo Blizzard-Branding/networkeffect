@@ -63,7 +63,6 @@ load `bundle.css` directly, delete the inlined copies rather than running both.
 | `assets/Overlaid.png` | Stacked lockup, full resolution (2932×2392), exactly as issued |
 | `assets/Blobs.png` | The mark on its own, no wordmark (1200×970) |
 | `assets/Offset-720.png` | Web rendition used in the header and footer |
-| `assets/Overlaid-900.png` | Web rendition used in the hero |
 | `assets/icon-180.png`, `assets/icon-512.png` | Favicon and app icon, the blob mark centered on a transparent square |
 
 The two full-resolution lockups together are 1.1MB, far too heavy for a landing
@@ -71,8 +70,11 @@ page, so the page loads the smaller renditions instead. Those are straight
 downscales: no crop, no recolor, no stretch. The originals stay in the repo as
 the masters.
 
-Both lockups render at 240px wide, which is the system's minimum for the Offset
-lockup, at every screen size including 320px.
+The Offset lockup renders at 240px wide, the system's minimum for it, at every
+screen size including 320px. The Overlaid lockup is not currently used on the
+page: the hero sets the name as text in DK Kaikoura rather than repeating the
+lockup that is already in the header. `Overlaid.png` stays as a master for
+social avatars, badges and slides.
 
 **Do not** redraw the blobs, recolor them, crop them out of a lockup, stretch a
 logo, retype the wordmark in another font, or remove the offset shadow from the
@@ -113,9 +115,10 @@ this environment had no tooling to do it.
   and labelled landmarks.
 - Scroll reveals are disabled under `prefers-reduced-motion: reduce`.
 - Layout is fluid from 320px up with no horizontal scrolling.
-- The hero logo carries the full alt text "The Network Effect. Connect ~
-  Contribute ~ Grow." and is the page's `h1`. The header and footer logos are
-  decorative repeats, so their `alt` is empty and the link is labelled instead.
+- The page's `h1` is the name set as text, so it is readable by search engines
+  and assistive tech without relying on alt text. The header and footer logos
+  are decorative, so their `alt` is empty and the surrounding link carries the
+  label.
 
 ## DEIB marks
 
