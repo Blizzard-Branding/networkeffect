@@ -53,6 +53,7 @@ load `bundle.css` directly, delete the inlined copies rather than running both.
 | Header is not sticky | The Offset lockup has a 240px minimum width, which makes a pinned bar about 100px tall. That costs more viewport than it is worth on a one-page site. |
 | `--accent-on-tint` token added | `accent-text` is 4.76:1 on `surface-100` but only 4.33:1 on `surface-200`, under AA. Tinted sections use the new token: 9.48:1 light, 4.58:1 dark. |
 | `.panel-cta` uses fixed hex, not tokens | That card is always white on a brand-filled panel. Theme tokens inverted in dark mode and left near-white text on a white card. |
+| Icon colors swap by theme | `grow-pink` is 2.35:1 on the light tint and `network-indigo` is 1.24:1 on the dark one, both under the 3:1 wanted for a graphic. The grow icon uses `overlap-plum` in light and `grow-pink` in dark; the network icon uses `network-indigo` in light and `ink` in dark. |
 | `--panel-deep` swaps color by theme | `network-indigo` disappears on the dark ground, as its own usage note says, so the dark theme uses `overlap-electric`. |
 
 ## Logo
@@ -115,6 +116,9 @@ this environment had no tooling to do it.
   and labelled landmarks.
 - Scroll reveals are disabled under `prefers-reduced-motion: reduce`.
 - Layout is fluid from 320px up with no horizontal scrolling.
+- The four pillar icons are decorative (`aria-hidden`), since each card's
+  heading already carries the meaning, but they still clear 3:1 on their card
+  background in both themes.
 - The page's `h1` is the name set as text, so it is readable by search engines
   and assistive tech without relying on alt text. The header and footer logos
   are decorative, so their `alt` is empty and the surrounding link carries the
