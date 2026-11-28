@@ -54,6 +54,8 @@ load `bundle.css` directly, delete the inlined copies rather than running both.
 | `--accent-on-tint` token added | `accent-text` is 4.76:1 on `surface-100` but only 4.33:1 on `surface-200`, under AA. Tinted sections use the new token: 9.48:1 light, 4.58:1 dark. |
 | `.panel-cta` uses fixed hex, not tokens | That card is always white on a brand-filled panel. Theme tokens inverted in dark mode and left near-white text on a white card. |
 | Icon colors swap by theme | `grow-pink` is 2.35:1 on the light tint and `network-indigo` is 1.24:1 on the dark one, both under the 3:1 wanted for a graphic. The grow icon uses `overlap-plum` in light and `grow-pink` in dark; the network icon uses `network-indigo` in light and `ink` in dark. |
+| Animated blobs built in CSS | The system says the blob shapes live only in the logo files and must not be redrawn in code. The hero background breaks that rule with three drifting CSS fields in the brand colors. Done with the owner's explicit permission. They are soft color fields, not traced copies of the logo silhouettes. Remove `.hero-blobs` and its keyframes to revert. |
+| Hero body text uses `ink`, not `ink-muted` | `ink-muted` has only 6.5:1 on white, which drops below AA over a blob overlap. `ink` has the headroom. |
 | `--panel-deep` swaps color by theme | `network-indigo` disappears on the dark ground, as its own usage note says, so the dark theme uses `overlap-electric`. |
 
 ## Logo
@@ -105,6 +107,25 @@ this environment had no tooling to do it.
 | Share image | `og:image` in `<head>` | The square app icon stands in, so previews crop or letterbox it. Add a 1200×630 image, update the width and height, and switch `twitter:card` to `summary_large_image`. |
 | Professions list | "Who it's for" | Placeholder tags. Swap for the trades actually represented in the room. |
 | Cost | FAQ | Answered as "we will walk you through the terms." Replace with real dues. |
+
+## The hero background
+
+Three large fields in `connect-blue`, `contribute-violet` and `grow-pink`
+drift across the hero on 34, 42 and 38 second loops, overlapping as they go so
+the intersections produce the overlap colors. They are plain `div`s with a
+blurred organic `border-radius`, at 0.4 opacity. Only `transform` animates, so
+the browser composites them without repainting.
+
+The whole thing is disabled under `prefers-reduced-motion: reduce`, where the
+fields stay where they are.
+
+Contrast was measured rather than estimated. The hero text was hidden, the
+background rendered at five points across the animation, and every pixel
+behind each line of text sampled, in both themes at 1280px and 390px. The
+worst case found was 3.73:1 behind the wordmark, which as large text needs
+3:1, and 4.86:1 behind the body copy, which needs 4.5:1. If you raise the
+opacity, re-measure: the arithmetic worst case of three fields stacking is
+tighter than anything that happens on screen.
 
 ## Accessibility
 
