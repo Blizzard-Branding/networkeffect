@@ -21,12 +21,20 @@
 <meta property="og:image:height" content="512" />
 <meta property="og:image:alt" content="The Network Effect mark" />
 <meta name="twitter:card" content="summary" />
+<meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#3118bf" />
 
 <link rel="canonical" href="https://networkeffectsac.com/" />
 
 <link rel="icon" href="assets/icon-180.png" />
 <link rel="apple-touch-icon" href="assets/icon-180.png" />
+
+<!-- Applies a saved theme before first paint, so the page never flashes the
+     wrong one. Kept inline and tiny for that reason. -->
+<script>
+(function(){try{var t=localStorage.getItem("ne-theme");
+if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -104,8 +112,11 @@
   --maxw:1140px;
 }
 
+/* Dark values live in two places on purpose: once behind the system
+   preference, for visitors who have made no choice here, and once behind
+   data-theme, for the header toggle. The pair is kept in step by hand. */
 @media (prefers-color-scheme:dark){
-  :root{
+  :root:not([data-theme="light"]){
     --surface-100:#120e26;
     --surface-200:#1c1736;
     --surface-300:#2a2450;
@@ -123,8 +134,30 @@
     --ico-all:#f5f3fb;        /* 17.1 dark: all three overlapping reads as white */
     --offset-shadow:#000000;
     --panel-deep:var(--overlap-electric);
+    color-scheme:dark;
   }
 }
+:root[data-theme="dark"]{
+    --surface-100:#120e26;
+    --surface-200:#1c1736;
+    --surface-300:#2a2450;
+    --hairline:#342d5c;
+    --ink:#f5f3fb;
+    --ink-muted:#a9a5c2;
+    --link:#8fb5ff;
+    --accent-text:#317fff;
+    --action:#8c45ff;
+    --action-hover:#3145ff;
+    --focus-ring:#ff5abf;
+    --display-ink:#f5f3fb;
+    --accent-on-tint:#317fff;
+    --ico-grow:#ff5abf;       /* 6.38 dark */
+    --ico-all:#f5f3fb;        /* 17.1 dark: all three overlapping reads as white */
+    --offset-shadow:#000000;
+    --panel-deep:var(--overlap-electric);
+    color-scheme:dark;
+}
+:root[data-theme="light"]{color-scheme:light}
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -198,9 +231,11 @@ a{color:var(--link)}
 }
 .ne-display--on-brand{color:#fff;text-shadow:none}
 @media (prefers-color-scheme:dark){
-  .ne-display{text-shadow:2px 2px 0 var(--offset-shadow)}
-  .ne-display--on-brand{text-shadow:2px 2px 0 #000}
+  :root:not([data-theme="light"]) .ne-display{text-shadow:2px 2px 0 var(--offset-shadow)}
+  :root:not([data-theme="light"]) .ne-display--on-brand{text-shadow:2px 2px 0 #000}
 }
+:root[data-theme="dark"] .ne-display{text-shadow:2px 2px 0 var(--offset-shadow)}
+:root[data-theme="dark"] .ne-display--on-brand{text-shadow:2px 2px 0 #000}
 
 .ne-tagline{font-family:var(--font-display);font-size:22px;letter-spacing:.06em;line-height:1.2;margin:0}
 .ne-tagline__connect{color:var(--connect-blue)}
@@ -243,10 +278,36 @@ a{color:var(--link)}
 .head-links a{color:var(--ink-muted);text-decoration:none;font-size:15px;font-weight:500}
 .head-links a:hover{color:var(--ink)}
 @media (max-width:940px){.head-links{display:none}}
+
+.theme-toggle{
+  flex:none;display:inline-grid;place-items:center;
+  width:40px;height:40px;padding:0;
+  background:var(--surface-200);color:var(--ink-muted);
+  border:1px solid var(--hairline);border-radius:var(--radius-md);
+  cursor:pointer;transition:color .15s,background-color .15s,border-color .15s;
+}
+.theme-toggle:hover{color:var(--ink);background:var(--surface-300)}
+.theme-toggle:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+/* Each icon shows the theme the button switches TO. Every rule below is
+   scoped to .theme-toggle so they all carry the same specificity; a bare
+   `.icon-sun` loses to `.theme-toggle svg`. */
+.theme-toggle svg{grid-area:1/1}
+.theme-toggle .icon-sun{display:none}
+.theme-toggle .icon-moon{display:block}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun{display:block}
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon{display:none}
+}
+:root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+:root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+:root[data-theme="light"] .theme-toggle .icon-sun{display:none}
+:root[data-theme="light"] .theme-toggle .icon-moon{display:block}
 @media (max-width:560px){
-  .head-inner{justify-content:center;gap:var(--space-4)}
-  .head-logo{margin-right:0}
+  .head-inner{gap:var(--space-4)}
   .site-head .ne-button{display:none}
+  /* Below roughly 350px the 240px lockup and the toggle stop fitting on one
+     line. Pushing the toggle right makes the wrap look deliberate. */
+  .theme-toggle{margin-left:auto}
 }
 
 /* ---------- hero ---------- */
@@ -476,6 +537,17 @@ details p{margin:0 0 var(--space-6);color:var(--ink-muted);max-width:68ch}
       <a href="#meetings">Meetings</a>
       <a href="#faq">FAQ</a>
     </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+           stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.6v2.3M12 19.1v2.3M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.6 12h2.3M19.1 12h2.3M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+           stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8z"/>
+      </svg>
+    </button>
     <a class="ne-button" href="#invite">Get an invite</a>
   </div>
 </header>
@@ -913,6 +985,32 @@ details p{margin:0 0 var(--space-6);color:var(--ink-muted);max-width:68ch}
 
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* Theme toggle. No stored choice means follow the system, so the button
+   reports whichever theme is actually showing. */
+(function () {
+  const root = document.documentElement;
+  const btn = document.getElementById("theme-toggle");
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const current = () => root.getAttribute("data-theme") || (systemDark.matches ? "dark" : "light");
+  const label = () =>
+    btn.setAttribute("aria-label", current() === "dark" ? "Switch to light theme" : "Switch to dark theme");
+
+  label();
+
+  btn.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ne-theme", next); } catch (e) {}
+    label();
+  });
+
+  // Follow the system only while the visitor has not chosen for themselves.
+  systemDark.addEventListener("change", () => {
+    if (!root.hasAttribute("data-theme")) label();
+  });
+})();
 
 const reveals = document.querySelectorAll(".reveal");
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {

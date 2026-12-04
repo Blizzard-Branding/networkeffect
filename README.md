@@ -109,6 +109,28 @@ this environment had no tooling to do it.
 | Professions list | "Who it's for" | Placeholder tags. Swap for the trades actually represented in the room. |
 | Cost | FAQ | Answered as "we will walk you through the terms." Replace with real dues. |
 
+## Theme toggle
+
+A button in the header switches between light and dark. With no choice stored
+the page follows the operating system, and the button always reports whichever
+theme is actually showing.
+
+- The choice is kept in `localStorage` under `ne-theme`, wrapped in try/catch
+  so private windows and blocked storage degrade to system-follows.
+- A small inline script in `<head>`, before the stylesheet, applies a stored
+  theme before first paint. Without it the page flashes the wrong theme on
+  every load.
+- Dark values appear twice in the CSS: once behind
+  `@media (prefers-color-scheme: dark)` scoped to
+  `:root:not([data-theme="light"])`, and once behind `:root[data-theme="dark"]`.
+  CSS cannot merge a media-query rule and a plain one into a single selector
+  list, so the pair is kept in step by hand. Change one, change the other.
+- Each icon shows the theme the button switches to: a moon in light, a sun in
+  dark. The `aria-label` updates with it.
+- `light-dark()` would have removed the duplication, but it would also have
+  taken the whole palette down on any browser that does not support it. The
+  duplication is deliberate.
+
 ## The hero background
 
 Three large fields in `connect-blue`, `contribute-violet` and `grow-pink`
