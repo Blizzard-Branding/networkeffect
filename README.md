@@ -107,7 +107,22 @@ this environment had no tooling to do it.
 | DK Kaikoura licence | `@font-face` in `<head>` | See above. The only item here that carries legal risk. |
 | Share image | `og:image` in `<head>` | The square app icon stands in, so previews crop or letterbox it. Add a 1200×630 image, update the width and height, and switch `twitter:card` to `summary_large_image`. |
 | Professions list | "Who it's for" | Placeholder tags. Swap for the trades actually represented in the room. |
+| What Kudos is for | Members section | One-line description guessed from the app's name. Replace with the real thing. |
 | Cost | FAQ | Answered as "we will walk you through the terms." Replace with real dues. |
+
+## Members section
+
+A tinted section between the FAQ and the closing CTA, for people who have
+already joined: a link to the Kudos app at
+<https://kudos.networkeffectsac.com> and three steps for getting onto Discord.
+
+No public Discord invite link appears anywhere on the site. Step three is to
+ask an admin, which is what keeps a members-only server members-only. If you
+ever want a public link, that is a decision about the server, not a gap in the
+page.
+
+The one-line description of what Kudos is for is a guess from the name and
+carries a `TODO`. Replace it with what members actually use it for.
 
 ## Theme toggle
 

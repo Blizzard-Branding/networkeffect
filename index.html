@@ -386,6 +386,25 @@ a{color:var(--link)}
 /* ---------- pillars ---------- */
 .grid{display:grid;gap:var(--space-8)}
 .cols-4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+
+.member-card{display:flex;flex-direction:column}
+.member-cta{align-self:flex-start;margin-top:var(--space-6)}
+.member-steps{
+  counter-reset:ms;list-style:none;margin:var(--space-6) 0 0;padding:0;
+  display:grid;gap:var(--space-3);
+}
+.member-steps li{
+  counter-increment:ms;position:relative;padding-left:var(--space-8);
+  color:var(--ink-muted);font-size:15px;line-height:23px;
+}
+.member-steps li::before{
+  content:counter(ms);position:absolute;left:0;top:1px;
+  width:22px;height:22px;border-radius:var(--radius-pill);
+  display:grid;place-items:center;
+  background:var(--surface-300);color:var(--accent-on-tint);
+  font-family:var(--font-display);font-size:13px;
+}
 .pillar .ico{display:block;width:36px;height:36px;margin-bottom:var(--space-4)}
 .pillar .ico svg{display:block;width:100%;height:100%}
 .ico--connect{color:var(--ico-connect)}
@@ -427,6 +446,7 @@ a{color:var(--link)}
 .panel-cta .ne-button:hover{background:#8c18bf;border-color:#8c18bf}
 
 /* ---------- preparing ---------- */
+.prep-block{margin-top:clamp(var(--space-12),7vw,var(--space-16))}
 .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:clamp(var(--space-8),6vw,var(--space-16));align-items:start}
 @media (max-width:900px){.two-col{grid-template-columns:1fr}}
 .prep-body{font:400 18px/28px var(--font-body);color:var(--ink-muted);max-width:56ch;margin:var(--space-6) 0 0}
@@ -533,8 +553,8 @@ details p{margin:0 0 var(--space-6);color:var(--ink-muted);max-width:68ch}
     <nav class="head-links" aria-label="Primary">
       <a href="#about">About</a>
       <a href="#how">How it works</a>
-      <a href="#prepare">First meeting</a>
       <a href="#meetings">Meetings</a>
+      <a href="#members">Members</a>
       <a href="#faq">FAQ</a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
@@ -707,12 +727,8 @@ details p{margin:0 0 var(--space-6);color:var(--ink-muted);max-width:68ch}
           <a class="ne-button" href="https://forms.gle/QoSZNTqASBy7hyh88" target="_blank" rel="noopener">Get an invite</a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ================= PREPARING ================= -->
-  <section class="section" id="prepare" style="padding-top:0">
-    <div class="wrap two-col">
+      <div class="two-col prep-block">
       <div class="reveal">
         <p class="eyebrow">Before you come</p>
         <h2 class="h-long">Preparing for your first meeting.</h2>
@@ -738,6 +754,7 @@ details p{margin:0 0 var(--space-6);color:var(--ink-muted);max-width:68ch}
         </ol>
         <p class="prep-foot">Bring business cards to hand out.</p>
       </aside>
+      </div>
     </div>
   </section>
 
@@ -950,6 +967,49 @@ details p{margin:0 0 var(--space-6);color:var(--ink-muted);max-width:68ch}
     </div>
   </section>
 
+  <!-- ================= MEMBERS ================= -->
+  <section class="section section--tint" id="members">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Members</p>
+        <h2 class="ne-display d-m">Already in the room.</h2>
+        <p class="lede">Two things to get set up with once you have joined.</p>
+      </div>
+
+      <div class="grid cols-2">
+        <article class="ne-card member-card reveal">
+          <h3 class="ne-card__title">Kudos app</h3>
+          <!-- TODO: say in a line what members actually use Kudos for. -->
+          <p class="ne-card__body">
+            Our kudos tracker, for recognising the members who have helped you
+            out.
+          </p>
+          <a class="ne-button member-cta" href="https://kudos.networkeffectsac.com/" target="_blank" rel="noopener">
+            Open Kudos
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+
+        <article class="ne-card member-card reveal">
+          <h3 class="ne-card__title">Discord</h3>
+          <p class="ne-card__body">
+            Where we talk between meetings. The server is members only, so there
+            is no public invite link.
+          </p>
+          <ol class="member-steps">
+            <li>
+              Download Discord from
+              <a href="https://discord.com/download" target="_blank" rel="noopener">discord.com/download</a>,
+              or get it from your phone's app store.
+            </li>
+            <li>Create a free account.</li>
+            <li>Ask an admin for the invite link and they will add you.</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= CLOSING ================= -->
   <section class="section closing">
     <div class="wrap reveal">
@@ -975,8 +1035,8 @@ details p{margin:0 0 var(--space-6);color:var(--ink-muted);max-width:68ch}
     </a>
     <nav class="foot-links" aria-label="Footer">
       <a href="#about">About</a>
-      <a href="#prepare">First meeting</a>
       <a href="#meetings">Meetings</a>
+      <a href="#members">Members</a>
       <a href="https://forms.gle/QoSZNTqASBy7hyh88" target="_blank" rel="noopener">Get an invite</a>
     </nav>
     <p class="foot-legal">© <span id="year">2026</span> The Network Effect · Sacramento, CA</p>
