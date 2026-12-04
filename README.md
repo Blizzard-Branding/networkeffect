@@ -21,8 +21,8 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-A local server matters more than it used to: the page now loads a font and
-images from `assets/`, which `file://` handles inconsistently.
+A local server matters more than it used to: the page loads images from
+`assets/`, which `file://` handles inconsistently.
 
 ## Deploy
 
@@ -49,7 +49,8 @@ load `bundle.css` directly, delete the inlined copies rather than running both.
 
 | Decision | Reason |
 | --- | --- |
-| Long headings set in Inter, not DK Kaikoura | The system says DK Kaikoura is caps-only and for one short line at a time. Headings like "Referrals are a by-product of trust, not a quota." run two lines, so they use Inter 600 at display sizes. Short headings do use DK Kaikoura. |
+| Display face is Josefin Sans, not DK Kaikoura | DK Kaikoura's licence was never cleared for public web use, so the page uses Josefin Sans, which the system already lists as the next fallback. The logo files still carry real DK Kaikoura lettering, so the lockup and the headings are close but not identical. |
+| Long headings set in Inter, not the display face | The display face is set in caps and reads as one short line at a time. Headings like "Referrals are a by-product of trust, not a quota." run two lines, so they use Inter 600 at display sizes. Short headings use the display face. |
 | Header is not sticky | The Offset lockup has a 240px minimum width, which makes a pinned bar about 100px tall. That costs more viewport than it is worth on a one-page site. |
 | `--accent-on-tint` token added | `accent-text` is 4.76:1 on `surface-100` but only 4.33:1 on `surface-200`, under AA. Tinted sections use the new token: 9.48:1 light, 4.58:1 dark. |
 | `.panel-cta` uses fixed hex, not tokens | That card is always white on a brand-filled panel. Theme tokens inverted in dark mode and left near-white text on a white card. |
@@ -86,25 +87,34 @@ lettering. When you want the blob effect, place one of these files.
 
 ## Typography
 
-- **DK Kaikoura** for display type, self-hosted from
-  `assets/fonts/DK_Kaikoura.otf`. Caps only. The font has no ampersand, so the
-  copy spells out "and".
-- **Inter** for body copy, from Google Fonts.
+- **Josefin Sans** for display type, from Google Fonts. Geometric and thin,
+  close in character to the logo lettering.
+- **Inter** for body copy, also from Google Fonts.
 
-**Check the licence before this goes any further.** DK Kaikoura is embedded in
-a public web page here, and the design system's own note says many fonts from
-this foundry are free for personal use only. A commercial web licence may be
-required. If one is not in hand, remove the `@font-face` rule and the page
-falls back to Josefin Sans or Futura, which is close in character.
+Josefin Sans is under the SIL Open Font License, so it is free to embed on a
+public site. Nothing is self-hosted and there is no licence to clear.
 
-The file is a 41KB OTF. Converting it to WOFF2 would roughly halve that, but
-this environment had no tooling to do it.
+### Caps are explicit now
+
+The logo's own face, DK Kaikoura, has only capitals, so display type came out
+in caps whatever case it was typed in. Josefin Sans has lowercase, so every
+display run that holds words carries `text-transform: uppercase`: `.ne-display`,
+`.eyebrow`, `.ne-tagline`, `.ne-card__eyebrow`, `.hero-badge` and
+`.panel-cta .label`. Display tracking also went from `.01em` to `.02em`, since
+caps need a little more air. If you change the display face again, check those
+rules before assuming the case will look after itself.
+
+### If you go back to DK Kaikoura
+
+It is still in the design system at `project/fonts/DK_Kaikoura.otf`. Clear a
+commercial web licence first: the design system's own note says many faces from
+that foundry are free for personal use only, and a public repo serving the file
+is redistribution, not just embedding. That is why the file is not kept here.
 
 ## Before you go live
 
 | What | Where | Notes |
 | --- | --- | --- |
-| DK Kaikoura licence | `@font-face` in `<head>` | See above. The only item here that carries legal risk. |
 | Share image | `og:image` in `<head>` | The square app icon stands in, so previews crop or letterbox it. Add a 1200×630 image, update the width and height, and switch `twitter:card` to `summary_large_image`. |
 | Professions list | "Who it's for" | Placeholder tags. Swap for the trades actually represented in the room. |
 | Cost | FAQ | Answered as "we will walk you through the terms." Replace with real dues. |
